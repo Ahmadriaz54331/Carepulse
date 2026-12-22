@@ -1,0 +1,51 @@
+# Project Proposal: CarePulse — Hospital Appointment Management System
+
+- **Prepared By:** Muhammad Ahmad,Muhammad Awais, Abdullah , Nabiha, Esha, Sania
+- **Repository:** `Ahmadriaz54331/Carepulse`
+- **Status:** Draft / Portfolio Documentation
+- **Deployment Scope:** Local / Development Environment (Live hosting excluded for current phase)
+
+---
+
+## 1. Executive Summary
+CarePulse is a full-stack Hospital Appointment Management System designed to streamline scheduling, communication, and role-based workflows across **Admins**, **Doctors**, and **Patients**. The system replaces manual booking coordination with structured dashboards, availability validation, JWT-protected APIs, and real-time messaging.
+
+## 2. Problem Statement
+Hospital clinics and outpatient departments often rely on fragmented phone calls, spreadsheets, or manual registers for appointment booking and doctor schedules. This leads to double bookings, unclear availability, delayed patient follow-ups, and weak access control over sensitive records.
+
+## 3. Objectives
+- Provide role-based portals and route protection for **Admin**, **Doctor**, and **Patient** users.
+- Enable patients to discover doctors by department, book appointments, and review history.
+- Allow doctors to configure weekly availability, manage assigned appointments, and message patients.
+- Give administrators centralized oversight of doctors, departments, and system activity.
+- Maintain clean environment security by excluding secrets (`.env`) and build artifacts (`node_modules`) from version control.
+
+## 4. Proposed System Architecture
+- **Frontend (`client/`):** React (Vite), Axios API client, `AuthContext`, reusable UI components (`Navbar`, `ChatBox`, `DoctorCard`, `ProtectedRoute`), and role-specific dashboards.
+- **Backend (`server/`):** Node.js, Express.js, JWT authentication/role middleware, REST controllers/routes, PostgreSQL database layer (`schema.sql`), Socket.IO chat handler, and auth/appointment tests.
+- **Documentation (`docs/`):** Project proposal, SRS, architecture/ER diagrams, and test cases.
+
+## 5. Key Functional Scope
+| Module | Core Capabilities |
+| :--- | :--- |
+| **Authentication & RBAC** | Registration, login, JWT token verification, role-based route guards |
+| **Patient Portal** | Department filtering, doctor profiles, appointment booking, appointment history |
+| **Doctor Portal** | Weekly schedule management, synchronized profile handling, appointment queue, chat |
+| **Admin Portal** | Doctor onboarding/management, department oversight, operational monitoring |
+| **Real-Time Messaging** | Socket.IO live doctor-patient chat |
+
+## 6. Security & Configuration Standards
+- Environment variables managed via `.env.example` with local overrides in ignored `.env` files.
+- Parameterized database queries and role checks on protected endpoints.
+- CORS configuration scoped to the client origin (`CLIENT_URL`).
+
+## 7. Deliverables & Milestones
+1. **Database & API Foundation:** PostgreSQL schema, auth endpoints, RBAC middleware.
+2. **Core Portals:** Patient booking flow, Doctor availability tools, Admin management views.
+3. **Real-Time Layer:** Socket.IO chat integration and end-to-end verification.
+4. **Repository & Docs:** `.gitignore` hygiene, `README.md`, and `/docs` artifacts (proposal, SRS, diagrams, test cases).
+
+## 8. Risks & Mitigations
+- **Schedule Conflicts:** Enforce availability checks and status transitions before confirming bookings.
+- **Credential Exposure:** Keep `.env` untracked and rotate development secrets before any future shared testing.
+- **Scope Creep:** Defer cloud/live deployment until local workflows and test coverage are finalized.
